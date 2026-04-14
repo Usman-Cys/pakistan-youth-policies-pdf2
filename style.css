@@ -1,0 +1,190 @@
+:root {
+  --pakistan-green: #006600;
+  --state-navy: #0d1b2a;
+  --sovereign-gold: #c5a028;
+  --paper: #ffffff;
+  --ink: #1f2933;
+  --muted: #5b6672;
+  --rule: #d9dee3;
+
+  --font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+@page {
+  size: A4;
+  margin: 18mm 16mm 18mm 16mm;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
+  color: var(--ink);
+  background: var(--paper);
+}
+
+body {
+  counter-reset: page;
+}
+
+.page {
+  position: relative;
+  width: 100%;
+  min-height: calc(297mm - 36mm);
+  page-break-after: always;
+  break-after: page;
+}
+
+.page:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+.cover {
+  background: linear-gradient(145deg, var(--state-navy) 0%, #132a40 60%, #1b3a57 100%);
+  color: var(--paper);
+  padding: 24mm 16mm 20mm;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.watermark {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: 8px;
+  color: rgba(255, 255, 255, 0.06);
+  white-space: nowrap;
+}
+
+.cover-inner {
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.cover-kicker {
+  margin: 0;
+  color: var(--sovereign-gold);
+  font-size: 13px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.cover h1 {
+  margin: 8mm 0 0;
+  font-size: 40px;
+  line-height: 1.12;
+  max-width: 160mm;
+}
+
+.cover-years {
+  margin: 4mm 0 0;
+  font-size: 24px;
+  color: #e6f0ff;
+  font-weight: 500;
+}
+
+.cover-rule {
+  margin: 9mm 0 7mm;
+  height: 2.5px;
+  width: 74mm;
+  background: var(--sovereign-gold);
+}
+
+.cover-subtitle {
+  margin: 0;
+  font-size: 16px;
+  color: #dbe8f4;
+  letter-spacing: 0.3px;
+}
+
+.standard,
+.toc {
+  padding-top: 3mm;
+}
+
+.section-header {
+  margin-bottom: 7mm;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 4mm;
+}
+
+.section-overline {
+  margin: 0 0 1.5mm;
+  color: var(--pakistan-green);
+  text-transform: uppercase;
+  letter-spacing: 1.3px;
+  font-weight: 700;
+  font-size: 11px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.2;
+  color: var(--state-navy);
+}
+
+h3 {
+  margin: 6mm 0 2.2mm;
+  font-size: 19px;
+  line-height: 1.3;
+  color: var(--state-navy);
+}
+
+p,
+li {
+  font-size: 12.6px;
+  line-height: 1.72;
+  margin: 0 0 3.5mm;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding-left: 6mm;
+}
+
+.signature-block {
+  margin-top: 9mm;
+  padding-top: 4mm;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+}
+
+.toc ol {
+  list-style: none;
+  padding: 0;
+  margin: 3mm 0 0;
+}
+
+.toc li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10mm;
+  border-bottom: 1px dotted var(--rule);
+  padding: 2.1mm 0;
+  margin: 0;
+  font-size: 13px;
+}
+
+.toc li span:last-child {
+  font-weight: 700;
+  color: var(--state-navy);
+}
+
+.part {
+  border-top: 4px solid var(--pakistan-green);
+  padding-top: 7mm;
+}
